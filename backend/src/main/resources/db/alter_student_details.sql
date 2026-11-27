@@ -13,6 +13,8 @@ ALTER TABLE students
 ALTER TABLE students
     ADD CONSTRAINT uq_students_email UNIQUE (email);
 ALTER TABLE students
+    ADD CONSTRAINT uq_students_google_subject UNIQUE (google_subject);
+ALTER TABLE students
     ADD CONSTRAINT ck_students_cgpa CHECK (cgpa IS NULL OR (cgpa >= 0 AND cgpa <= 10));
 ALTER TABLE students
     ADD CONSTRAINT ck_students_total_credits CHECK (total_credits >= 0);
@@ -21,6 +23,8 @@ ALTER TABLE students
 ALTER TABLE students
     ADD CONSTRAINT fk_students_specialisation FOREIGN KEY (specialisation_id)
         REFERENCES specialisations (specialisation_id);
+ALTER TABLE students
+    ADD CONSTRAINT fk_students_placement FOREIGN KEY (placement_id) REFERENCES placements (id);
 
 ALTER TABLE courses
     ADD CONSTRAINT uq_courses_code UNIQUE (course_code);
@@ -76,6 +80,7 @@ ALTER TABLE placement_student
 
 CREATE INDEX IF NOT EXISTS ix_students_domain_id ON students (domain_id);
 CREATE INDEX IF NOT EXISTS ix_students_specialisation_id ON students (specialisation_id);
+CREATE INDEX IF NOT EXISTS ix_students_placement_id ON students (placement_id);
 CREATE INDEX IF NOT EXISTS ix_student_courses_student_id ON student_courses (student_id);
 CREATE INDEX IF NOT EXISTS ix_course_ta_student_id ON course_ta (student_id);
 CREATE INDEX IF NOT EXISTS ix_hostel_student_id ON hostel (student_id);

@@ -24,6 +24,7 @@ classDiagram
         +Decimal cgpa
         +Integer totalCredits
         +Integer graduationYear
+        +Long placementId
     }
 
     class Domain {
@@ -41,6 +42,10 @@ classDiagram
         +String description
         +Integer year
         +Integer creditsRequired
+    }
+
+    class Placement {
+        +Long id
     }
 
     class StudentCourse {
@@ -101,6 +106,7 @@ classDiagram
 
     Domain "1" <-- "0..*" Student : belongs to
     Specialisation "0..1" <-- "0..*" Student : has
+    Placement "0..1" <-- "0..*" Student : assigned to
     Student "1" <-- "0..*" StudentCourse : enrollments
     Student "1" <-- "0..*" CourseTA : assigned as TA
     Student "0..1" <-- "0..*" HostelRoom : room allocation

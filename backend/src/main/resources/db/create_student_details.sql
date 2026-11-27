@@ -21,12 +21,14 @@ CREATE TABLE IF NOT EXISTS students (
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
     email VARCHAR(254) NOT NULL,
+    google_subject VARCHAR(255),
     photograph_path VARCHAR(1024),
     cgpa DECIMAL(4, 2),
     total_credits INTEGER NOT NULL DEFAULT 0,
     graduation_year SMALLINT,
     domain_id BIGINT NOT NULL,
-    specialisation_id BIGINT
+    specialisation_id BIGINT,
+    placement_id BIGINT
 );
 
 CREATE TABLE IF NOT EXISTS courses (
