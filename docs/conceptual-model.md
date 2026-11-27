@@ -92,7 +92,9 @@ classDiagram
     class PlacementStudent {
         +Long id
         +Long placementId
-        +Decimal cgpaAtApplication
+        +String cvApplicationPath
+        +String about
+        +String acceptance
         +String comments
         +Date applicationDate
     }
@@ -101,7 +103,7 @@ classDiagram
     Specialisation "0..1" <-- "0..*" Student : has
     Student "1" <-- "0..*" StudentCourse : enrollments
     Student "1" <-- "0..*" CourseTA : assigned as TA
-    Student "0..1" <-- "0..1" HostelRoom : room allocation
+    Student "0..1" <-- "0..*" HostelRoom : room allocation
     Student "1" <-- "0..*" StudentBill : billed
     Student "1" <-- "0..*" StudentPayment : makes payments
     Bill "1" <-- "0..*" StudentBill : assigned to students

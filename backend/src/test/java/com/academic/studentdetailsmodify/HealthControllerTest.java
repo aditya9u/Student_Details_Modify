@@ -6,14 +6,19 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class HealthControllerTest {
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Value("${local.server.port}")
     private int port;
@@ -30,5 +35,11 @@ class HealthControllerTest {
 
         assertEquals(200, response.statusCode());
         assertTrue(response.body().contains("\"status\":\"ok\""));
+    }
+
+    @Test
+    void initializesH2SchemaAndDropdownOptions() {
+        assertEquals(2, jdbcTemplate.queryForObject("SELECT COUNT(*) FROM domains", Integer.class));
+        assertEquals(2, jdbcTemplate.queryForObject("SELECT COUNT(*) FROM specialisations", Integer.class));
     }
 }

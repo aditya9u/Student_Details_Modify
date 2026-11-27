@@ -15,8 +15,10 @@ cd backend
 mvn spring-boot:run
 ```
 
-The backend runs at `http://localhost:8080`. Its setup endpoint is
-`http://localhost:8080/api/health`.
+The backend runs at `http://localhost:8080` and initializes an H2 in-memory
+database from the SQL files in `backend/src/main/resources/db/`. Its setup
+endpoint is `http://localhost:8080/api/health`. Database contents reset when
+the application process stops.
 
 ## Run the frontend
 
