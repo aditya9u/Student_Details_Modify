@@ -13,25 +13,46 @@ photograph.
 ## Google OAuth setup
 
 Create a Google OAuth 2.0 web client and authorize this local redirect URI:
-`http://localhost:5173/login/oauth2/code/google`. Set the following environment
-variables before starting the backend:
+`http://localhost:5173/login/oauth2/code/google`. Keep the downloaded Google
+OAuth client JSON file named
+`client_secret_98435145959-jvk87gbg95ikivrkj6aqg2rpjvskrjsq.apps.googleusercontent.com.json`
+in this workspace or a parent folder. The backend reads the `client_id` and
+`client_secret` from its `web` object at startup. If you move or rename the
+file, set `GOOGLE_OAUTH_CREDENTIALS_FILE` to its path. Do not commit this file;
+the project ignores `client_secret*.json`.
+
+The following optional environment variables configure application roles:
 
 ```powershell
-$env:GOOGLE_CLIENT_ID = "your-google-client-id"
-$env:GOOGLE_CLIENT_SECRET = "your-google-client-secret"
-$env:APP_AUTH_ADMIN_EMAIL = "admin-account@gmail.com"
+$env:APP_AUTH_ADMIN_EMAIL = "aditya9ujalambkar@gmail.com"
 $env:APP_AUTH_STUDENT_EMAIL = "student-account@gmail.com"
 ```
 
-The admin and student account emails must be different. The example H2 student
-record uses `student@example.com`; update its email in
-`backend/src/main/resources/db/insert_student_details.sql` to match the normal
-user's Google account before the first run. OAuth credentials and photo files
-are kept outside source control.
+For a Google OAuth app in **Testing** status, add both account emails above
+under **Google Auth Platform > Audience > Test users** (or **OAuth consent
+screen > Test users** in the older console). Until the student account is
+listed there, Google blocks it before it can return to this application. If
+the app is configured as **Internal**, both accounts must belong to its Google
+Workspace organization; otherwise use an **External** audience and add them as
+test users.
 
-The default Google callback is proxied through Vite at port 5173. If Vite uses
+The default Admin account is `aditya9ujalambkar@gmail.com`. Add it as an OAuth
+test user when the app is in Testing status. Set `APP_AUTH_ADMIN_EMAIL` if you
+want a different Admin account.
+
+The admin and student account emails must be different. The configured student
+email must match the email in the demo H2 student record in
+`backend/src/main/resources/db/insert_student_details.sql`. The default for
+both is `youtocs@gmail.com`; update both if you use a different student
+account. OAuth credentials and photo files are kept outside source control. Rotate the
+OAuth client secret in Google Cloud if it has been exposed, then replace the
+downloaded JSON file with the updated credentials.
+
+The default Google callback is proxied through Vite at port 5173. Register the
+exact callback URL shown in your Google OAuth client. Keep Vite on port 5173
+with `npm run dev -- --port 5173 --strictPort`; if you intentionally use
 another port, update the Google OAuth authorized redirect URI and set both
-`GOOGLE_REDIRECT_URI` and `APP_FRONTEND_URL` to that port.
+`GOOGLE_REDIRECT_URI` and `APP_FRONTEND_URL` to match.
 
 ## Run the backend
 

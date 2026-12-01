@@ -30,10 +30,10 @@ INSERT INTO students (
     graduation_year, domain_id, specialisation_id
 )
 SELECT
-    'IMT20S0001', 'Demo', 'Student', 'student@example.com', 8.50, 24,
+    'IMT20S0001', 'Demo', 'Student', 'youtocs@gmail.com', 8.50, 24,
     2025,
     (SELECT domain_id FROM domains WHERE program = 'iM.Tech CSE' AND batch IS NULL),
     (SELECT specialisation_id FROM specialisations WHERE code = 'THEORY_SYSTEMS')
 WHERE NOT EXISTS (
-    SELECT 1 FROM students WHERE email = 'student@example.com'
+    SELECT 1 FROM students WHERE email = 'youtocs@gmail.com'
 );

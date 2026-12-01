@@ -179,6 +179,24 @@ class StudentModificationIntegrationTest {
     }
 
     @Test
+    void normalUserCanReadOwnRecordWithDomainDetails() {
+        StudentResponse response = studentService.getMyStudent(user("STUDENT", sampleStudentId));
+
+        assertEquals(sampleStudentId, response.id());
+        assertEquals(domainId, response.domainId());
+        assertEquals("iM.Tech CSE", response.domain());
+    }
+
+    @Test
+    void studentListLoadsDomainDetailsForResponseMapping() {
+        List<StudentResponse> responses = studentService.listStudents();
+
+        assertEquals(1, responses.size());
+        assertEquals(domainId, responses.get(0).domainId());
+        assertEquals("iM.Tech CSE", responses.get(0).domain());
+    }
+
+    @Test
     void googleIdentityRemainsStableWhenContactEmailChanges() {
         String googleSubject = "google-sub-" + UUID.randomUUID();
         assertEquals(sampleStudentId, studentService.findOrBindGoogleIdentity("student@example.com", googleSubject));

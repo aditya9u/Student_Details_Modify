@@ -1,0 +1,6 @@
+{
+  "web": {
+    "client_id": "test-client",
+    "client_secret": "test-secret"
+  }
+}

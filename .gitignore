@@ -5,3 +5,4 @@ frontend/dist/
 .idea/
 .vscode/
 *.iml
+client_secret*.json

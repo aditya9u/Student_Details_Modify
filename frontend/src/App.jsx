@@ -29,11 +29,13 @@ async function api(path, options = {}) {
   }
 
   const contentType = response.headers.get("content-type") || "";
-  const body = contentType.includes("application/json") ? await response.json() : null;
+  const isJson = contentType.includes("application/json") || contentType.includes("+json");
+  const body = isJson ? await response.json() : null;
   if (!response.ok) {
-    const message = body?.message || `Request failed (${response.status}).`;
+    const message = body?.message || body?.detail || body?.title || `Request failed (${response.status}).`;
     const fields = body?.fieldErrors ? Object.values(body.fieldErrors).join(" ") : "";
-    throw new Error(fields ? `${message} ${fields}` : message);
+    const endpoint = response.status >= 500 ? ` (${method} ${path})` : "";
+    throw new Error(`${fields ? `${message} ${fields}` : message}${endpoint}`);
   }
   return body;
 }
@@ -363,6 +365,7 @@ function App() {
                   ? "Choose a record from the list to view and edit its details."
                   : "Your Google account is not linked to a student record. Contact an administrator."}
               </p>
+              {error && <p className="alert alert-error" role="alert">{error}</p>}
             </div>
           ) : (
             <>
