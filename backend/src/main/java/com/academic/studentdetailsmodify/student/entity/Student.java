@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.entity;
 
 import java.math.BigDecimal;
 

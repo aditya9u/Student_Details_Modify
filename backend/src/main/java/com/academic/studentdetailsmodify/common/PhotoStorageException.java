@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.common;
 
 public class PhotoStorageException extends RuntimeException {
 

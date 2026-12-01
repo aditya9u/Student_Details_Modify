@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.auth;
+package com.academic.studentdetailsmodify.auth.security;
 
 import java.util.Collection;
 

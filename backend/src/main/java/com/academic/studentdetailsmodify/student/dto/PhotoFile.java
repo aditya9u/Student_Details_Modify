@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.dto;
 
 import org.springframework.core.io.Resource;
 

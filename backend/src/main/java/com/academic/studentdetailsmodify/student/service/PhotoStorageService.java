@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.service;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -17,6 +17,8 @@ import javax.imageio.stream.ImageInputStream;
 
 import com.academic.studentdetailsmodify.common.InvalidRequestException;
 import com.academic.studentdetailsmodify.common.ResourceNotFoundException;
+import com.academic.studentdetailsmodify.common.PhotoStorageException;
+import com.academic.studentdetailsmodify.student.dto.PhotoFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;

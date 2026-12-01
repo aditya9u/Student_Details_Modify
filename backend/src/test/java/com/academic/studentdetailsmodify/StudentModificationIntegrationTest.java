@@ -15,15 +15,15 @@ import java.util.UUID;
 
 import javax.imageio.ImageIO;
 
-import com.academic.studentdetailsmodify.auth.AppOidcUser;
+import com.academic.studentdetailsmodify.auth.security.AppOidcUser;
 import com.academic.studentdetailsmodify.common.ConflictException;
 import com.academic.studentdetailsmodify.common.InvalidRequestException;
-import com.academic.studentdetailsmodify.student.AdminStudentUpdateRequest;
-import com.academic.studentdetailsmodify.student.PhotoFile;
-import com.academic.studentdetailsmodify.student.PhotoStorageService;
-import com.academic.studentdetailsmodify.student.SelfStudentUpdateRequest;
-import com.academic.studentdetailsmodify.student.StudentResponse;
-import com.academic.studentdetailsmodify.student.StudentService;
+import com.academic.studentdetailsmodify.student.dto.AdminStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.PhotoFile;
+import com.academic.studentdetailsmodify.student.dto.SelfStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.StudentResponse;
+import com.academic.studentdetailsmodify.student.service.PhotoStorageService;
+import com.academic.studentdetailsmodify.student.service.StudentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

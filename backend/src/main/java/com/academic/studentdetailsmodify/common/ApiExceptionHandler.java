@@ -3,7 +3,6 @@ package com.academic.studentdetailsmodify.common;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import com.academic.studentdetailsmodify.student.PhotoStorageException;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

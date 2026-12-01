@@ -1,12 +1,26 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.service;
 
 import java.util.List;
 import java.util.Locale;
 
-import com.academic.studentdetailsmodify.auth.AppOidcUser;
+import com.academic.studentdetailsmodify.auth.security.AppOidcUser;
 import com.academic.studentdetailsmodify.common.ConflictException;
 import com.academic.studentdetailsmodify.common.InvalidRequestException;
 import com.academic.studentdetailsmodify.common.ResourceNotFoundException;
+import com.academic.studentdetailsmodify.student.dto.AdminStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.DomainOption;
+import com.academic.studentdetailsmodify.student.dto.PlacementOption;
+import com.academic.studentdetailsmodify.student.dto.SelfStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.SpecialisationOption;
+import com.academic.studentdetailsmodify.student.dto.StudentResponse;
+import com.academic.studentdetailsmodify.student.entity.Domain;
+import com.academic.studentdetailsmodify.student.entity.Placement;
+import com.academic.studentdetailsmodify.student.entity.Specialisation;
+import com.academic.studentdetailsmodify.student.entity.Student;
+import com.academic.studentdetailsmodify.student.repository.DomainRepository;
+import com.academic.studentdetailsmodify.student.repository.PlacementRepository;
+import com.academic.studentdetailsmodify.student.repository.SpecialisationRepository;
+import com.academic.studentdetailsmodify.student.repository.StudentRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Sort;

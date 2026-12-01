@@ -1,8 +1,17 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.controller;
 
 import java.util.List;
 
-import com.academic.studentdetailsmodify.auth.AppOidcUser;
+import com.academic.studentdetailsmodify.auth.security.AppOidcUser;
+import com.academic.studentdetailsmodify.student.dto.AdminStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.DomainOption;
+import com.academic.studentdetailsmodify.student.dto.PhotoFile;
+import com.academic.studentdetailsmodify.student.dto.PlacementOption;
+import com.academic.studentdetailsmodify.student.dto.SelfStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.SpecialisationOption;
+import com.academic.studentdetailsmodify.student.dto.StudentResponse;
+import com.academic.studentdetailsmodify.student.service.PhotoStorageService;
+import com.academic.studentdetailsmodify.student.service.StudentService;
 import jakarta.validation.Valid;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;

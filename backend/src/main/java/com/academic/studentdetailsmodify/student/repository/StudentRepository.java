@@ -1,8 +1,9 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.repository;
 
 import java.util.List;
 import java.util.Optional;
 
+import com.academic.studentdetailsmodify.student.entity.Student;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;

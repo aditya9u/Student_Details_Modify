@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.academic.studentdetailsmodify.student.AdminStudentUpdateRequest;
+import com.academic.studentdetailsmodify.student.dto.AdminStudentUpdateRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;

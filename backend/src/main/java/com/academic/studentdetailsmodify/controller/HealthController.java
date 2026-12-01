@@ -1,4 +1,6 @@
-package com.academic.studentdetailsmodify;
+package com.academic.studentdetailsmodify.controller;
+
+import com.academic.studentdetailsmodify.dto.HealthResponse;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,8 +11,5 @@ public class HealthController {
     @GetMapping("/api/health")
     public HealthResponse health() {
         return new HealthResponse("ok");
-    }
-
-    public record HealthResponse(String status) {
     }
 }

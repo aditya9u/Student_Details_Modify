@@ -1,6 +1,6 @@
 package com.academic.studentdetailsmodify.config;
 
-import com.academic.studentdetailsmodify.auth.GoogleOidcUserService;
+import com.academic.studentdetailsmodify.auth.service.GoogleOidcUserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

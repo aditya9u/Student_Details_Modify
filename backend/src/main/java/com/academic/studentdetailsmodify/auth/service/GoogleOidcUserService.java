@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.auth;
+package com.academic.studentdetailsmodify.auth.service;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,8 @@ import java.util.Locale;
 
 import com.academic.studentdetailsmodify.common.InvalidRequestException;
 import com.academic.studentdetailsmodify.common.ConflictException;
-import com.academic.studentdetailsmodify.student.StudentService;
+import com.academic.studentdetailsmodify.auth.security.AppOidcUser;
+import com.academic.studentdetailsmodify.student.service.StudentService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.GrantedAuthority;

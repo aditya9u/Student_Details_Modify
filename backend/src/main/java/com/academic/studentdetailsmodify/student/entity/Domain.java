@@ -1,4 +1,4 @@
-package com.academic.studentdetailsmodify.student;
+package com.academic.studentdetailsmodify.student.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

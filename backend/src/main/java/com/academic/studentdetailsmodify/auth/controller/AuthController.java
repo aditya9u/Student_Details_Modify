@@ -1,4 +1,7 @@
-package com.academic.studentdetailsmodify.auth;
+package com.academic.studentdetailsmodify.auth.controller;
+
+import com.academic.studentdetailsmodify.auth.dto.AuthResponse;
+import com.academic.studentdetailsmodify.auth.security.AppOidcUser;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
